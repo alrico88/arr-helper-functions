@@ -1,6 +1,4 @@
-import {
-  AccessorFunction, ArrayOfObjects, IndexerFunction, ObjectLike,
-} from './types';
+import type { AccessorFunction, ArrayOfObjects, IndexerFunction, ObjectLike } from "./types";
 
 /**
  * Converts an array of objects to an object
@@ -17,13 +15,13 @@ export function arrayOfObjectsToObject(
   valueGetter?: string | AccessorFunction,
 ): Record<string, any> {
   function getIndex(d: ObjectLike): string {
-    if (typeof indexGetter === 'string') {
+    if (typeof indexGetter === "string") {
       return d[indexGetter];
     }
     const indexValue = indexGetter(d);
 
-    if (typeof indexValue !== 'string') {
-      throw new Error('A string should be returned for indexing');
+    if (typeof indexValue !== "string") {
+      throw new Error("A string should be returned for indexing");
     } else {
       return indexValue;
     }
@@ -32,7 +30,8 @@ export function arrayOfObjectsToObject(
   function getValue(d: ObjectLike): any {
     if (valueGetter == null) {
       return d;
-    } if (typeof valueGetter === 'string') {
+    }
+    if (typeof valueGetter === "string") {
       return d[valueGetter];
     }
     return valueGetter(d);

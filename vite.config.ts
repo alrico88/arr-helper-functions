@@ -1,9 +1,31 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  staged: {
+    "*": "vp check --fix",
+  },
+  pack: {
+    format: ["esm", "cjs"],
+    dts: {
+      generator: "tsgo",
+    },
+    exports: true,
+  },
+  lint: {
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
+  },
+  fmt: {
+    ignorePatterns: ["docs/**"],
+  },
   test: {
+    include: ["test/**/*.test.ts"],
     coverage: {
-      reporter: ['lcov'],
+      provider: "v8",
+      include: ["src/**"],
+      reporter: ["text", "lcov"],
     },
   },
 });

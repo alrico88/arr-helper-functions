@@ -1,4 +1,4 @@
-import { countArrayTypes } from 'array-types-counter';
+import { countArrayTypes } from "array-types-counter";
 
 export type CompareFn<T> = (a: T, b: T) => number;
 
@@ -9,7 +9,7 @@ export type CompareFn<T> = (a: T, b: T) => number;
  * @class SortingFunction
  */
 export class SortingFunction {
-  public sortType: 'number' | 'string';
+  public sortType: "number" | "string";
 
   public sortFunc: CompareFn<string> | CompareFn<number>;
 
@@ -20,7 +20,7 @@ export class SortingFunction {
    * @memberof SortingFunction
    */
   public constructor(
-    sortType: 'number' | 'string',
+    sortType: "number" | "string",
     sortFunc: CompareFn<string> | CompareFn<number>,
   ) {
     this.sortType = sortType;
@@ -42,10 +42,10 @@ export function getBestSortingFunction(array: any[]): SortingFunction {
     return a - b;
   }
 
-  if (typesCount[0]?.type === 'number') {
-    return new SortingFunction('number', numberSort);
+  if (typesCount[0]?.type === "number") {
+    return new SortingFunction("number", numberSort);
   }
-  return new SortingFunction('string', Intl.Collator().compare);
+  return new SortingFunction("string", Intl.Collator().compare);
 }
 
 /**
@@ -75,7 +75,7 @@ export class ArraySorter {
   public sort(): any[] {
     const { sortType, sortFunc } = getBestSortingFunction(this.arrayToSort);
 
-    if (sortType === 'string') {
+    if (sortType === "string") {
       const arrCopy = [...this.arrayToSort] as string[];
       const sortingFunc = sortFunc as CompareFn<string>;
 

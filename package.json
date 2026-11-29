@@ -1,75 +1,63 @@
 {
-  "version": "2.1.1",
   "name": "arr-helper-functions",
+  "version": "2.1.1",
   "description": "Misc. functions for finding elements in arrays, sorting, and more",
-  "author": "Alberto Rico",
   "keywords": [
     "array",
-    "search",
+    "helper",
     "multiple",
-    "helper"
+    "search"
   ],
-  "repository": {
-    "url": "https://github.com/alrico88/arr-helper-functions"
-  },
   "license": "MIT",
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "require": "./dist/index.js",
-      "import": "./dist/index.mjs",
-      "types": "./dist/index.d.ts"
-    }
+  "author": "Alberto Rico",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alrico88/arr-helper-functions.git"
   },
   "files": [
-    "dist",
-    "src"
+    "dist"
   ],
-  "engines": {
-    "node": ">=16"
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
-    "dev": "pnpm run build -- --watch src",
-    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
-    "test": "vitest run",
-    "coverage": "vitest run --coverage",
-    "lint": "eslint --cache --fix --ignore-path .gitignore --ext .ts,.js src",
-    "prepublish": "pnpm run build",
-    "coveralls": "vitest run --coverage && cat ./coverage/lcov.info | ./node_modules/coveralls/bin/coveralls.js",
-    "docs": "typedoc  --plugin typedoc-plugin-markdown src/index.ts --readme README.md --gitRevision master"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "vitest run"
-    }
-  },
-  "prettier": {
-    "printWidth": 80,
-    "semi": true,
-    "singleQuote": true,
-    "trailingComma": "es5"
-  },
-  "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^6.5.0",
-    "@typescript-eslint/parser": "^6.5.0",
-    "c8": "^8.0.1",
-    "coveralls": "^3.1.1",
-    "eslint": "^8.48.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-airbnb-typescript": "^17.1.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-import": "^2.28.1",
-    "husky": "^8.0.3",
-    "tslib": "^2.6.2",
-    "tsup": "^7.2.0",
-    "typedoc": "^0.25.0",
-    "typedoc-plugin-markdown": "^3.16.0",
-    "typescript": "^5.2.2",
-    "vitest": "^0.34.3"
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "coverage": "vp test run --coverage",
+    "check": "vp check",
+    "docs": "typedoc --plugin typedoc-plugin-markdown src/index.ts --readme README.md --gitRevision master",
+    "prepublishOnly": "vp run build",
+    "prepare": "vp config"
   },
   "dependencies": {
-    "array-types-counter": "^1.0.1"
-  }
+    "array-types-counter": "^2.0.0"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@vitest/coverage-v8": "5.1.1",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typescript": "^6.0.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "bun@1.4.5"
 }

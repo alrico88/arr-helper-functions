@@ -13,17 +13,17 @@ Using yarn, `yarn add arr-helper-functions`.
 Using `import`
 
 ```javascript
-import { isInArray } from 'arr-helper-functions';
+import { isInArray } from "arr-helper-functions";
 
-isInArray(2, [3, 2, 1]) // true
+isInArray(2, [3, 2, 1]); // true
 ```
 
 In a CommonJS environment
 
 ```javascript
-const { filterFalsyValues } = require('arr-helper-functions');
+const { filterFalsyValues } = require("arr-helper-functions");
 
-filterFalsyValues([1, null, 2, false]) // [1, 2]
+filterFalsyValues([1, null, 2, false]); // [1, 2]
 ```
 
 ## Documentation

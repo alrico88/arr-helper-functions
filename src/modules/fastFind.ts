@@ -1,10 +1,10 @@
-import { arrayOfObjectsToObject } from './conversion';
-import { AccessorFunction, ArrayOfObjects, IndexerFunction } from './types';
+import { arrayOfObjectsToObject } from "./conversion";
+import type { AccessorFunction, ArrayOfObjects, IndexerFunction } from "./types";
 
 export interface FastSearcherOptions {
-  indexGetter: string | IndexerFunction,
-  valueGetter?: string | AccessorFunction,
-  keepOriginal?: boolean
+  indexGetter: string | IndexerFunction;
+  valueGetter?: string | AccessorFunction;
+  keepOriginal?: boolean;
 }
 
 export class FastArraySearcher {
@@ -20,10 +20,7 @@ export class FastArraySearcher {
    * @param {boolean} [options.keepOriginal=false] Whether to keeo original array reference inside
    * @memberof FastArraySearcher
    */
-  constructor(
-    arrayToSearch: ArrayOfObjects,
-    options: FastSearcherOptions,
-  ) {
+  constructor(arrayToSearch: ArrayOfObjects, options: FastSearcherOptions) {
     this.originalArray = options.keepOriginal ? arrayToSearch : [];
     this.searchObject = arrayOfObjectsToObject(
       arrayToSearch,
